@@ -100,6 +100,9 @@ def open_port(port: str, baud: int) -> "serial.Serial":
     """
     try:
         ser = serial.Serial(port, baud, timeout=0.15, inter_byte_timeout=0.1)
+    except FileNotFoundError:
+        print(f"[ERROR] port {port} not found — is the board plugged in?", file=sys.stderr)
+        raise SystemExit(1)
     except serial.SerialException as exc:
         print(f"[ERROR] cannot open {port}: {exc}", file=sys.stderr)
         print(

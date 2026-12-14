@@ -188,6 +188,36 @@ Hardware smoke checklist (board on COM3): see [`tests/SMOKE.md`](tests/SMOKE.md)
 | No COM port listed | Driver missing (CH340/CP210x) or bad cable; check Aygıt Yöneticisi / Device Manager. |
 | `upload`: FQBN `Unknown` | Pass `--fqbn` explicitly (e.g. `esp8266:esp8266:nodemcuv2`). |
 
+## Dosya yapısı (klasör haritası)
+
+```
+mcupeek\
+├── mcupeek\            ← PYTHON KODLARI (asıl program burada)
+│   ├── cli.py             komut satırı: tüm alt komutlar buradan yönetilir
+│   ├── ports.py           port bulma + seri bağlantı (CH340 ayarları burada)
+│   ├── monitor.py         canlı terminal + durum paneli
+│   ├── probe.py           info komutu: chip bilgisi (esptool)
+│   ├── flash.py           flash okuma/yazma
+│   ├── source.py          .ino dosyalarını gösterme
+│   ├── upload.py          arduino-cli ile yükleme
+│   └── __init__.py        paket tanımı (sürüm numarası)
+├── examples\           ← örnek sketch'ler (PingResponder)
+├── tests\              ← otomatik testler (pytest) + SMOKE.md
+├── .venv\              ← kurulum klasörü (dokunma; gizli tutulur)
+├── pyproject.toml      ← paket kurulum bilgileri
+├── README.md           ← bu dosya (İngilizce kılavuz + Türkçe özet)
+├── LICENSE             ← MIT lisansı
+└── .gitignore          ← git'in yok sayacağı dosyalar
+```
+
+Hızlı komutlar (hepsi proje kökünden):
+
+```powershell
+.venv\Scripts\mcupeek --help      # komut listesi
+.venv\Scripts\mcupeek ports       # kart takılı mı?
+.venv\Scripts\mcupeek monitor     # canlı terminal
+```
+
 ## Türkçe (özet)
 
 **mcupeek**, USB ile bilgisayara takılan Arduino/ESP kartlarını denetlemenizi
