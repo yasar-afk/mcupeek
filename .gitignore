@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+
+# flash dumps (mcupeek flash read output)
+*.bin
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
