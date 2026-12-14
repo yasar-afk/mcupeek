@@ -192,6 +192,7 @@ Hardware smoke checklist (board on COM3): see [`tests/SMOKE.md`](tests/SMOKE.md)
 
 ```
 mcupeek\
+├── Baslat.bat         ← TEK TIKLA BAŞLAT (çift tıkla → menü; ilk açılışta kurulumu da kendisi yapar)
 ├── mcupeek\            ← PYTHON KODLARI (asıl program burada)
 │   ├── cli.py             komut satırı: tüm alt komutlar buradan yönetilir
 │   ├── ports.py           port bulma + seri bağlantı (CH340 ayarları burada)
@@ -213,9 +214,10 @@ mcupeek\
 Hızlı komutlar (hepsi proje kökünden):
 
 ```powershell
-.venv\Scripts\mcupeek --help      # komut listesi
-.venv\Scripts\mcupeek ports       # kart takılı mı?
-.venv\Scripts\mcupeek monitor     # canlı terminal
+Baslat.bat                     # EN KOLAYI: çift tıkla → menü açılır
+.venv\Scripts\mcupeek --help   # komut listesi
+.venv\Scripts\mcupeek ports    # kart takılı mı?
+.venv\Scripts\mcupeek monitor  # canlı terminal
 ```
 
 ## Türkçe (özet)
